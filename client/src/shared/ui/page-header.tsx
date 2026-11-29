@@ -6,12 +6,13 @@ interface Props {
   count?: number;
   description?: ReactNode;
   actions?: ReactNode;
+  className?: string;
 }
 
 /** Крупный заголовок страницы с числом, описанием и действиями справа. */
-export function PageHeader({ title, count, description, actions }: Props) {
+export function PageHeader({ title, count, description, actions, className }: Props) {
   return (
-    <header className="page-header">
+    <header className={className ? `page-header ${className}` : 'page-header'}>
       <div className="page-header__text">
         <h1 className="page-title">
           {title}

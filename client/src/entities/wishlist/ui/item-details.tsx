@@ -6,10 +6,17 @@ import { fileUrl } from '@/shared/lib';
 import { PRIORITY_LABEL } from '../config/labels';
 import { formatPrice } from '../lib/format';
 import { ItemCover } from './item-cover';
+import { ItemPhoto } from './item-photo';
 import { PriorityStars } from './priority-stars';
 
 export function ItemDetails({ item, header }: { item: WishlistItemDto; header?: ReactNode }) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    Math.max(
+      0,
+      item.images.findIndex((image) => image.isMain),
+    ),
+  );
+  const [failedImage, setFailedImage] = useState<string>();
   const touchX = useRef<number | null>(null);
   const count = item.images.length;
   const at = Math.min(index, Math.max(count - 1, 0));
@@ -47,13 +54,24 @@ export function ItemDetails({ item, header }: { item: WishlistItemDto; header?: 
             }}
             onTouchEnd={onTouchEnd}
           >
-            <img
-              className="item-detail__main"
-              src={fileUrl(current.fileKey)}
-              width={640}
-              height={800}
-              alt={item.title}
-            />
+            {failedImage === current.fileKey ? (
+              <div
+                className="item-detail__main item-detail__missing"
+                role="img"
+                aria-label="Фото недоступно"
+              >
+                Фото недоступно
+              </div>
+            ) : (
+              <ItemPhoto
+                className="item-detail__main"
+                src={fileUrl(current.fileKey)}
+                width={640}
+                height={800}
+                alt={item.title}
+                onError={() => setFailedImage(current.fileKey)}
+              />
+            )}
             {count > 1 && (
               <>
                 <button

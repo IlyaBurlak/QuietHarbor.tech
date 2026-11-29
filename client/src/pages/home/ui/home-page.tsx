@@ -62,6 +62,7 @@ export function HomePage() {
   return (
     <>
       <PageHeader
+        className="home-header"
         title={`${greeting(new Date().getHours())}${name ? `, ${name}` : ''}`}
         description="Ваши желания, друзья и ближайшие праздники в одном месте."
         actions={

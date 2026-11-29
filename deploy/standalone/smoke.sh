@@ -63,6 +63,7 @@ function reachable(port) {
 })().catch(error => { console.error(error.message); process.exitCode = 1; });
 JS
 docker exec "$container" sh -ec '
+  test -s /etc/ssl/certs/ca-certificates.crt
   test "$(stat -c %a /data/state)" = 700
   test "$(stat -c %a /data/state/database-password)" = 600
   test "$(stat -c %a /data/state/session-secret)" = 600
