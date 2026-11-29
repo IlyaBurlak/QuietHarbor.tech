@@ -38,9 +38,7 @@ export function WishlistCard({
         {actions}
       </div>
       {wishlist.description && (
-        <Typography.Paragraph type="secondary" ellipsis={{ rows: 2 }} style={{ marginBottom: 8 }}>
-          {wishlist.description}
-        </Typography.Paragraph>
+        <p className="wishlist-card__description">{wishlist.description}</p>
       )}
       <div className="wishlist-card__meta">
         {wishlist.visibility && (

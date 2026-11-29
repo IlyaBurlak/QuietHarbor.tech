@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Button, Card, Modal, Result, Skeleton, Typography } from 'antd';
+import { Button, Card, Result, Skeleton, Typography } from 'antd';
 import { ArrowUpRight, Gift } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { GroupDetail } from '@wishlist/shared';
 import { PersonRow } from '@/entities/friend';
 import { useMyRecipient } from '@/entities/group';
-import { ItemDetails, ItemTile } from '@/entities/wishlist';
+import { ItemDetailsDialog, ItemTile } from '@/entities/wishlist';
 import { MyWishlistSelect } from '@/features/group-my-wishlist';
 
 /** Страница группы после жеребьёвки: «Вы дарите …» и вишлист получателя. */
@@ -80,18 +80,7 @@ export function GroupResult({ group }: { group: GroupDetail }) {
         <MyWishlistSelect groupId={group.id} value={group.myWishlistId} />
       </Card>
 
-      <Modal
-        open={!!openedItem}
-        title={openedItem?.title}
-        onCancel={() => setOpenedItemId(null)}
-        className="gift-detail-dialog"
-        width={880}
-        centered
-        footer={null}
-        destroyOnHidden
-      >
-        {openedItem && <ItemDetails key={openedItem.id} item={openedItem} />}
-      </Modal>
+      <ItemDetailsDialog item={openedItem} onClose={() => setOpenedItemId(null)} />
     </div>
   );
 }

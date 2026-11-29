@@ -60,7 +60,7 @@ function ItemCard({
       {draggable && (
         <button
           type="button"
-          className="tile__btn"
+          className="tile__btn tile__btn--drag"
           aria-label={`Переместить «${item.title}»`}
           {...attributes}
           {...listeners}

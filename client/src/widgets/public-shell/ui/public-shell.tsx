@@ -9,7 +9,7 @@ export function PublicShell() {
   const state = { from: location.pathname };
   return (
     <div className="shell">
-      <header className="topbar">
+      <header className="topbar public-topbar">
         <Link to="/" className="brand" aria-label={`${APP_NAME}, на главную`}>
           <Anchor size={28} strokeWidth={2.4} aria-hidden />
           <span className="brand__name">{APP_NAME}</span>

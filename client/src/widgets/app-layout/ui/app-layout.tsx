@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AccountDrawer } from './account-drawer';
 import { SideNav } from './side-nav';
@@ -8,9 +8,8 @@ export function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
-  // После перехода возвращаем прокрутку наверх. Тело в фигурных скобках обязательно:
-  // в новых браузерах scrollTo возвращает Promise, а React принимает из эффекта только функцию очистки.
-  useEffect(() => {
+  // Возвращаем прокрутку наверх до отрисовки новой страницы.
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 

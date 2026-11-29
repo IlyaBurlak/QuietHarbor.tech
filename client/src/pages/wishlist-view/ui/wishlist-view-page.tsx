@@ -62,6 +62,7 @@ export function WishlistViewPage() {
       {items.length > 0 && (
         <div className="sort-bar">
           <Segmented<WishlistSort>
+            className="sort-options"
             value={wishlist.sortMode}
             options={SORT_OPTIONS}
             onChange={(sortMode) =>

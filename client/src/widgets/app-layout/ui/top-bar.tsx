@@ -11,6 +11,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { pathname } = useLocation();
   const current = findSection(pathname);
   const searching = pathname === SEARCH_PATH;
+  const activeIndex = current && !searching ? SECTIONS.indexOf(current) : -1;
   const { data: summary } = useNotificationSummary();
   const friendRequests = summary?.friendRequests ?? 0;
 
@@ -22,9 +23,13 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
       </Link>
 
       <div className="topbar__center">
-        <nav className="pill-nav" aria-label="Разделы">
-          {SECTIONS.map(({ key, label, icon: Icon, color, to }) => {
-            const active = current?.key === key && !searching;
+        <nav
+          className="pill-nav"
+          aria-label="Разделы"
+          style={{ '--pill-active-index': activeIndex >= 0 ? activeIndex : undefined } as CSSProperties}
+        >
+          {SECTIONS.map(({ key, label, icon: Icon, color, to }, index) => {
+            const active = index === activeIndex;
             return (
               <Tooltip key={key} title={label} mouseEnterDelay={0.4}>
                 <Link
@@ -35,7 +40,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
                   style={{ '--tab-color': color } as CSSProperties}
                 >
                   <Badge count={key === 'friends' ? friendRequests : 0} size="small" offset={[4, -2]}>
-                    <Icon size={24} fill={active ? 'currentColor' : 'none'} aria-hidden />
+                    <Icon size={24} aria-hidden />
                   </Badge>
                 </Link>
               </Tooltip>

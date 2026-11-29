@@ -20,14 +20,18 @@ type Values = z.infer<typeof formSchema>;
 const FIELDS = ['title', 'description', 'budget', 'drawDate', 'exchangeDate'] as const;
 
 function DateField({
+  id,
   value,
   onChange,
 }: {
+  id: string;
   value: string | null;
   onChange: (v: string | null) => void;
 }) {
   return (
     <DatePicker
+      id={id}
+      classNames={{ popup: { root: 'group-date-popup' } }}
       style={{ width: '100%' }}
       format="DD.MM.YYYY"
       placeholder="ДД.ММ.ГГГГ"
@@ -106,18 +110,19 @@ export function GroupForm({ group }: { group?: GroupDetail }) {
           </Form.Item>
         )}
       />
-      <div className="price-row">
+      <div className="group-form-row">
         <Controller
           name="budget"
           control={control}
           render={({ field, fieldState }) => (
             <Form.Item
               label="Бюджет подарка (необязательно)"
+              htmlFor="group-budget"
               validateStatus={fieldState.error ? 'error' : undefined}
               help={fieldState.error?.message}
-              style={{ flex: 1 }}
             >
               <InputNumber
+                id="group-budget"
                 style={{ width: '100%' }}
                 min={0}
                 value={field.value}
@@ -131,9 +136,10 @@ export function GroupForm({ group }: { group?: GroupDetail }) {
           name="currency"
           control={control}
           render={({ field }) => (
-            <Form.Item label="Валюта" style={{ width: 120 }}>
+            <Form.Item label="Валюта" htmlFor="group-currency">
               <Select
                 {...field}
+                id="group-currency"
                 options={[
                   { value: 'RUB', label: '₽ рубль' },
                   { value: 'USD', label: '$ доллар' },
@@ -144,13 +150,13 @@ export function GroupForm({ group }: { group?: GroupDetail }) {
           )}
         />
       </div>
-      <div className="price-row">
+      <div className="group-form-row">
         <Controller
           name="drawDate"
           control={control}
           render={({ field }) => (
-            <Form.Item label="Дата жеребьёвки" style={{ flex: 1 }}>
-              <DateField value={field.value} onChange={field.onChange} />
+            <Form.Item label="Дата жеребьёвки" htmlFor="group-draw-date">
+              <DateField id="group-draw-date" value={field.value} onChange={field.onChange} />
             </Form.Item>
           )}
         />
@@ -158,8 +164,8 @@ export function GroupForm({ group }: { group?: GroupDetail }) {
           name="exchangeDate"
           control={control}
           render={({ field }) => (
-            <Form.Item label="Дата обмена подарками" style={{ flex: 1 }}>
-              <DateField value={field.value} onChange={field.onChange} />
+            <Form.Item label="Дата обмена подарками" htmlFor="group-exchange-date">
+              <DateField id="group-exchange-date" value={field.value} onChange={field.onChange} />
             </Form.Item>
           )}
         />

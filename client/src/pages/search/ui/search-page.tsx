@@ -14,12 +14,11 @@ export function SearchPage() {
   const [params, setParams] = useSearchParams();
   const value = params.get('q') ?? '';
   const isUser = value.trimStart().startsWith('@');
-  const nick = useDebouncedValue(
-    isUser ? value.trim().slice(1).toLowerCase() : '',
-    250,
-  );
-  const ready = isUser && nick.length >= MIN_SEARCH_LENGTH;
-  const { data, isFetching, isError } = useUserSearch(ready ? nick : '');
+  const inputNick = isUser ? value.trim().slice(1).toLowerCase() : '';
+  const nick = useDebouncedValue(inputNick, 250);
+  const canSearch = inputNick.length >= MIN_SEARCH_LENGTH;
+  const ready = canSearch && nick.length >= MIN_SEARCH_LENGTH;
+  const { data, isLoading, isError } = useUserSearch(ready ? nick : '');
 
   return (
     <>
@@ -43,12 +42,14 @@ export function SearchPage() {
       {value && !isUser && (
         <p className="muted">Чтобы искать людей, начните запрос с «@», например «@anna».</p>
       )}
-      {isUser && !ready && (
-        <p className="muted">Введите ещё {MIN_SEARCH_LENGTH - nick.length} симв. ника после «@».</p>
+      {isUser && !canSearch && (
+        <p className="muted">Введите ещё {MIN_SEARCH_LENGTH - inputNick.length} симв. ника после «@».</p>
       )}
-      {ready && isFetching && <Skeleton active paragraph={{ rows: 2 }} />}
-      {ready && isError && <p role="alert">Не удалось выполнить поиск. Попробуйте ещё раз.</p>}
-      {ready && !isFetching && data && data.length === 0 && (
+      {ready && isLoading && <Skeleton active paragraph={{ rows: 2 }} />}
+      {ready && isError && data === undefined && (
+        <p role="alert">Не удалось выполнить поиск. Попробуйте ещё раз.</p>
+      )}
+      {ready && inputNick === nick && data?.length === 0 && (
         <EmptyState text={`Никого не нашли по «@${nick}». Проверьте ник.`} />
       )}
       {ready && data && data.length > 0 && (

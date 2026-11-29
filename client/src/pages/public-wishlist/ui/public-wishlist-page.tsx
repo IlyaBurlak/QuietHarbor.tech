@@ -1,14 +1,15 @@
+import { useState } from 'react';
 import { Button, Result, Skeleton, Typography } from 'antd';
-import { ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { UserAvatar } from '@/entities/user';
-import { ItemTile, usePublicWishlist } from '@/entities/wishlist';
+import { ItemDetailsDialog, ItemTile, usePublicWishlist } from '@/entities/wishlist';
 import { ReserveControls } from '@/features/reserve-item';
 import { EmptyState } from '@/shared/ui';
 
 export function PublicWishlistPage() {
   const { slug = '' } = useParams();
   const { data, isPending, isError } = usePublicWishlist(slug);
+  const [openedItemId, setOpenedItemId] = useState<string | null>(null);
 
   if (isPending) return <Skeleton active paragraph={{ rows: 6 }} />;
   if (isError || !data) {
@@ -26,6 +27,7 @@ export function PublicWishlistPage() {
     );
   }
   const { wishlist, owner, items, isOwner } = data;
+  const openedItem = items.find(({ id }) => id === openedItemId);
 
   return (
     <>
@@ -60,34 +62,15 @@ export function PublicWishlistPage() {
                 <ItemTile
                   item={item}
                   dimmed={taken}
-                  footer={
-                    <>
-                      {item.note && <Typography.Text type="secondary">{item.note}</Typography.Text>}
-                      {item.url && (
-                        <a href={item.url} target="_blank" rel="noopener noreferrer nofollow" className="shop-link">
-                          В магазин <ExternalLink size={14} aria-hidden />
-                        </a>
-                      )}
-                      {item.links.length > 0 && (
-                        <ul className="similar-links">
-                          {item.links.map((l) => (
-                            <li key={l.id}>
-                              <a href={l.url} target="_blank" rel="noopener noreferrer nofollow">
-                                {l.label || l.url}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {!isOwner && <ReserveControls item={item} slug={slug} />}
-                    </>
-                  }
+                  onOpen={() => setOpenedItemId(item.id)}
+                  footer={!isOwner && <ReserveControls item={item} slug={slug} />}
                 />
               </li>
             );
           })}
         </ul>
       )}
+      <ItemDetailsDialog item={openedItem} onClose={() => setOpenedItemId(null)} />
     </>
   );
 }

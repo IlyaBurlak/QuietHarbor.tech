@@ -30,7 +30,7 @@ COPY --from=database / /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin \
     LANG=en_US.utf8 \
     PGDATA=/data/postgres
-RUN apt-get update && apt-get install -y --no-install-recommends libcap2-bin openssl restic tini \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libcap2-bin openssl restic tini \
   && rm -rf /var/lib/apt/lists/* \
   && useradd --create-home --system --user-group --shell /usr/sbin/nologin quietharbor \
   && ln -s /var/lib/postgresql/data /data \
